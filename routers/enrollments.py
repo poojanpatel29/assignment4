@@ -23,7 +23,7 @@ def enroll_student(
             detail="Duplicate enrollment for same semester",
         )
 
-    new_enrollment = models.Enrollment(**enrollment.dict())
+    new_enrollment = models.Enrollment(**enrollment.model_dump())
     db.add(new_enrollment)
     db.commit()
     db.refresh(new_enrollment)
